@@ -1,0 +1,47 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>AI Travel Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        const RAZORPAY_KEY_ID = "{{ RAZORPAY_KEY_ID }}"; // injected from Flask
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Travel Planner</h1>
+            <p>Plan, book, and receive your itinerary via email — autonomously.</p>
+        </header>
+
+        <main>
+            <!-- Trip Planner Form -->
+            <form id="planner-form">
+                <label for="prompt">Your trip request</label>
+                <textarea id="prompt" name="prompt" rows="5" placeholder="e.g., Plan a 3-day trip to Manali under ₹15,000 with adventure sports and good cafes nearby."></textarea>
+
+                <div class="form-group">
+                    <label for="email">Email (optional)</label>
+                    <input id="email" type="email" placeholder="you@example.com"/>
+                </div>
+
+                <button id="plan-btn" type="submit">Plan My Trip</button>
+            </form>
+
+            <!-- Status + Results -->
+            <div id="status" class="status"></div>
+            <div id="result" class="result"></div>
+            <button id="pay-btn" style="display:none;">Pay Now</button>
+        </main>
+
+        <footer>
+            <small>Built with Flask • LangChain • Gemini • Agentic Orchestrator</small>
+        </footer>
+    </div>
+</body>
+</html>
